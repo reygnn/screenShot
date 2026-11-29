@@ -87,7 +87,7 @@ mouse. What the session sees is in CAVEATS.
 
 screenShot is developed with Claude (Anthropic) as a coding assistant. I set the
 scope and the design and review the changes; Claude writes most of the code and the
-tests, see Testing. Known limits are written down in CAVEATS.
+tests, see Testing. Decisions are written down in CAVEATS, known bugs in BUGS.
 
 
 ## Testing

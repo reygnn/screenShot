@@ -1,6 +1,7 @@
 # Caveats
 
-Limits of screenShot that are known and left as they are.
+Decisions in screenShot's code where no clear rule says what is right. What goes wrong,
+in screenShot or outside it, is in BUGS.md.
 
 
 ## Pictures
@@ -10,21 +11,11 @@ A screenshot taken while a toast is up has that toast in it.
 Gaps between monitors stay black. With different scales the picture gets the largest
 one, so no monitor loses resolution and the others are scaled up.
 
-At a fractional scale the compositor cuts logical sizes off to whole numbers, so a
-monitor's box in the picture can be a pixel wider or narrower than the monitor. Wider,
-its last column or row comes twice; narrower, the next monitor covers it.
-
 `-r` works on a still taken first, so menus and tooltips stay as they were, and the
 overlay is never in the picture.
 
 Only 8 bit shm formats are taken (XRGB, ARGB, XBGR, ABGR8888). A compositor that
 offers only 10 bit ones gets "no shm format".
-
-The stride the compositor gives for a buffer is taken as it is. One of less than four
-bytes a pixel would have screenShot read past the buffer.
-
-Little endian only: wl_shm's formats are little endian, and screenShot reads them as
-cairo's, which are native. On a big endian machine the colours come out swapped.
 
 
 ## Clipboard
@@ -49,14 +40,6 @@ It is loaded once for the largest scale; the overlay is short lived.
 
 ## -r
 
-mwc and most wlroots compositors have wp_viewporter. Without it the still is shown at
-the output's scale rounded to an integer, unchecked against its size: on a fractional
-scale it covers only part of the monitor, and a compositor that checks may reject an
-odd size.
-
-The overlay is drawn again on pointer motion. A second configure, or both buffers
-still held by the compositor, shows only once the pointer moves; wlroots does neither.
-
 A drag shorter than one logical pixel in both directions counts as a click.
 
 
@@ -73,12 +56,6 @@ A pipe of one's own that nobody reads keeps screenShot waiting, as it would a sh
 
 Someone who can write the folder can swap the name until the rename; whatever lies
 there then is replaced, so the picture lands there as a new file, never elsewhere.
-
-
-## Errors
-
-A compositor that breaks the connection during startup is reported as one without
-wlr-screencopy.
 
 
 ## Privacy
